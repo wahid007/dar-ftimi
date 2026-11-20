@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { creerApplication } from "../src/application.js";
 import { ouvrirReserve } from "../src/reserve.js";
 
-const REPONSES = { text: "Leïla", date: "2027-07-10", number: "2" };
+const REPONSES = { text: "Leïla", tel: "+216 20 000 001", date: "2027-07-10", number: "2" };
 
 test("le formulaire de la page est accepté par le site", async () => {
   const serveur = creerApplication({ reserve: await ouvrirReserve(), motDePasse: "essai", version: "test" }).listen(0);
