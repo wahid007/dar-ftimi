@@ -25,7 +25,7 @@ maison up -d --wait --wait-timeout 60 2>/dev/null || { echo "La maison ne démar
 curl -fsS $site/pret >/dev/null
 curl -fsS $site/style.css >/dev/null
 curl -fsS $site | grep -q Jasmin || { echo "La page ne propose pas de chambre"; exit 1; }
-curl -fsS -d "nom=Leila&chambre=jasmin&arrivee=2027-03-20&nuits=2" $site/demandes
+curl -fsS -d "nom=Leila&telephone=20000001&chambre=jasmin&arrivee=2027-03-20&nuits=2" $site/demandes
 curl -fsS -u "nadia:$(cat secrets/admin.txt)" $site/admin/demandes | grep -q Leila || { echo "Nadia ne voit pas la demande"; exit 1; }
 
 echo "L'image répond, garde une demande, et la montre à Nadia."

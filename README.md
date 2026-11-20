@@ -20,3 +20,9 @@ docker run --rm -p 127.0.0.1:3000:3000 -e ADMIN_MOT_DE_PASSE=essai dar-ftimi
 ```
 
 Puis <http://localhost:3000>.
+
+## La maison d'essai
+
+```bash
+bash outils/maison.sh
+```
