@@ -20,7 +20,7 @@ export const accueil = ({ version, machine }) =>
   page(
     "Accueil",
     `  <h1>Dar Ftimi</h1>
-  <p>Trois chambres au bord de la palmeraie, à Tozeur.</p>
+  <p>Trois chambres au cœur de la palmeraie, à Tozeur.</p>
   <h2>Demander une chambre</h2>
   <form method="post" action="/demandes">
     <label>Votre nom <input name="nom" required maxlength="80" autocomplete="name"></label>
