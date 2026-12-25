@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+env:
+  IMAGE: ghcr.io/wahid007/dar-ftimi
+  VERSION: ${{ github.run_number }}
+
 jobs:
   essais:
     runs-on: ubuntu-26.04
@@ -34,3 +38,30 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+
+  image:
+    needs: essais
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construire
+        run: >-
+          docker build -t "$IMAGE:$VERSION"
+          --build-arg "VERSION=$VERSION"
+          --label org.opencontainers.image.revision=${{ github.sha }}
+          .
+      - name: Essayer
+        run: bash outils/essayer-image.sh "$IMAGE:$VERSION"
+      - name: Ouvrir le registre
+        if: github.event_name == 'push'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Ranger
+        if: github.event_name == 'push'
+        run: docker push "$IMAGE:$VERSION"
