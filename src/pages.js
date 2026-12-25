@@ -21,13 +21,12 @@ export const accueil = ({ version, machine }) =>
     "Accueil",
     `  <h1>Dar Ftimi</h1>
   <p>Trois chambres fraîches au cœur de la palmeraie, à Tozeur. Arrivée de 15 h à 20 h, thé offert. Piscine ouverte en mai.</p>
-  <p>Été 2027 : 180 dinars la nuit, petit déjeuner compris.</p>
   <h2>Demander une chambre</h2>
   <form method="post" action="/demandes">
     <label>Votre nom <input name="nom" required maxlength="80" autocomplete="name"></label>
     <label>Chambre <select name="chambre">${Object.entries(CHAMBRES).map(([cle, nom]) => `<option value="${cle}">${nom}</option>`).join("")}</select></label>
     <label>Arrivée <input name="arrivee" type="date" required></label>
-    <label>Nombre de nuits <input name="nombre" type="number" min="1" max="14" value="2" required></label>
+    <label>Nuits <input name="nuits" type="number" min="1" max="14" value="2" required></label>
     <button>Envoyer ma demande</button>
   </form>
   <footer>Version ${propre(version)} · servie par ${propre(machine)}</footer>`,
