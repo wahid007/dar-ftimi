@@ -1,0 +1,13 @@
+name: Merci
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  dire:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "Merci pour ${{ github.event.pull_request.title }}"
