@@ -69,6 +69,7 @@ jobs:
           load: true
           tags: ${{ env.IMAGE }}:${{ env.VERSION }}
           build-args: VERSION=${{ env.VERSION }}
+          cache-from: type=gha
       - name: Essayer
         run: bash outils/essayer-image.sh "$IMAGE:$VERSION"
       - name: Ouvrir le registre
@@ -87,6 +88,8 @@ jobs:
           push: ${{ github.event_name == 'push' }}
           tags: ${{ env.IMAGE }}:${{ env.VERSION }}
           build-args: VERSION=${{ env.VERSION }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
