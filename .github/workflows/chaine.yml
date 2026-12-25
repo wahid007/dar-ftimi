@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: chaine-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
 env:
   IMAGE: ghcr.io/wahid007/dar-ftimi
   VERSION: ${{ github.run_number }}
@@ -15,6 +19,7 @@ env:
 jobs:
   essais:
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     services:
       base:
         image: postgres:18-alpine
@@ -42,6 +47,7 @@ jobs:
   image:
     needs: essais
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions:
       contents: read
       packages: write
