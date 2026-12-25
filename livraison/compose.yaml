@@ -1,0 +1,50 @@
+# La maison de Dar Ftimi : le site et sa base. L'image vient de la chaîne, elle n'est plus construite ici.
+name: dar-ftimi
+
+services:
+  site:
+    image: ${IMAGE:?donnez IMAGE, le nom complet de l'image}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      BASE_HOTE: base
+      BASE_MOT_DE_PASSE_FILE: /run/secrets/base
+      ADMIN_MOT_DE_PASSE_FILE: /run/secrets/admin
+    secrets: [base, admin]
+    depends_on:
+      base:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    logging: &journaux
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+  base:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: darftimi
+      POSTGRES_PASSWORD_FILE: /run/secrets/base
+    secrets: [base]
+    volumes:
+      - demandes:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "darftimi"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 512m
+    logging: *journaux
+
+volumes:
+  demandes:
+
+secrets:
+  base:
+    file: ./secrets/base.txt
+  admin:
+    file: ./secrets/admin.txt
