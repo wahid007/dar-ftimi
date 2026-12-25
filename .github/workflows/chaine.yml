@@ -49,7 +49,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Construire
-        run: docker build -t $IMAGE:$VERSION --build-arg VERSION=$VERSION .
+        run: >-
+          docker build -t $IMAGE:$VERSION
+          --build-arg VERSION=$VERSION
+          --label org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          --label org.opencontainers.image.revision=${{ github.sha }}
+          .
       - name: Ouvrir le registre
         uses: docker/login-action@v4
         with:
