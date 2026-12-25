@@ -1,0 +1,30 @@
+name: Visite
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  regarder:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Qui suis-je ?
+        run: |
+          whoami
+          pwd
+          nproc
+          free -h | head -2
+          docker --version
+          ls -A
+      - name: Laisser un mot
+        run: echo "Je suis passé" > mot.txt
+      - name: Le retrouver
+        run: cat mot.txt
+
+  chercher:
+    runs-on: ubuntu-26.04
+    needs: regarder
+    steps:
+      - name: Le mot est-il encore là ?
+        run: cat mot.txt
