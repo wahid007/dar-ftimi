@@ -20,7 +20,7 @@ export const accueil = ({ version, machine }) =>
   page(
     "Accueil",
     `  <h1>Dar Ftimi</h1>
-  <p>Trois chambres fraîches au cœur de la palmeraie, à Tozeur. Arrivée de 15 h à 20 h, thé offert.</p>
+  <p>Trois chambres fraîches au cœur de la palmeraie, à Tozeur. Arrivée de 15 h à 20 h, thé offert. Piscine ouverte en mai.</p>
   <p>Été 2027 : 180 dinars la nuit, petit déjeuner compris.</p>
   <h2>Demander une chambre</h2>
   <form method="post" action="/demandes">
