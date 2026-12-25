@@ -10,4 +10,6 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - run: echo "Merci pour ${{ github.event.pull_request.title }}"
+      - env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: echo "Merci pour $TITRE"
