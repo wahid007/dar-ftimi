@@ -28,7 +28,7 @@ const enBase = async (hote, motDePasse) => {
   return {
     ou: `dans la base « ${hote} »`,
     ajouter: ({ nom, chambre, arrivee, nuits }) => base.query("INSERT INTO demandes (nom, chambre, arrivee, nuits) VALUES ($1, $2, $3, $4)", [nom, chambre, arrivee, nuits]),
-    lister: async () => (await base.query("SELECT id, nom, chambre, arrivee, nuits FROM demandes ORDER BY id DESC LIMIT 100")).rows,
+    lister: async () => (await base.query("SELECT id, nom, chambre, arrivee, nuits FROM demandes ORDER BY arivee LIMIT 100")).rows,
     repond: () => base.query("SELECT 1").then(() => true, () => false),
     fermer: () => base.end(),
   };
