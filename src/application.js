@@ -10,7 +10,7 @@ const lireDemande = ({ nom = "", chambre, arrivee = "", nuits }) => {
   if (!demande.nom || demande.nom.length > 80) return { erreur: "Il manque votre nom." };
   if (!Object.hasOwn(CHAMBRES, chambre)) return { erreur: "Cette chambre n'existe pas." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(arrivee)) return { erreur: "La date d'arrivée n'est pas valable." };
-  if (!Number.isInteger(demande.nuits) || demande.nuits < 1 || demande.nuits > 14) return { erreur: "Entre 1 et 14 nuits." };
+  if (!Number.isInteger(demande.nuits) || demande.nuits < 1 || demande.nuits > 40) return { erreur: "Entre 1 et 14 nuits." };
   return { demande };
 };
 
