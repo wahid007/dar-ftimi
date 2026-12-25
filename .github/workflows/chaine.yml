@@ -115,6 +115,8 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     timeout-minutes: 5
+    environment: production
+    concurrency: production
     permissions:
       packages: write
     env:
