@@ -27,7 +27,7 @@ export const accueil = ({ version, machine }) =>
     <label>Votre nom <input name="nom" required maxlength="80" autocomplete="name"></label>
     <label>Chambre <select name="chambre">${Object.entries(CHAMBRES).map(([cle, nom]) => `<option value="${cle}">${nom}</option>`).join("")}</select></label>
     <label>Arrivée <input name="arrivee" type="date" required></label>
-    <label>Nombre de nuits <input name="nombre" type="number" min="1" max="14" value="2" required></label>
+    <label>Nombre de nuits <input name="nuits" type="number" min="1" max="14" value="2" required></label>
     <button>Envoyer ma demande</button>
   </form>
   <footer>Version ${propre(version)} · servie par ${propre(machine)}</footer>`,
