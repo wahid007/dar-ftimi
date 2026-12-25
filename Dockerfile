@@ -1,5 +1,5 @@
 # 1. Vérifier
-FROM node:26-slim AS essais
+FROM --platform=$BUILDPLATFORM node:26-slim AS essais
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
