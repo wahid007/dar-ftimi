@@ -42,7 +42,14 @@ jobs:
           node-version: 26
       - run: npm ci
       - run: npm run lint
-      - run: npm test
+      - run: npm test -- --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=essais.xml
+      - name: Garder le rapport
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-essais
+          path: essais.xml
+          retention-days: 7
 
   image:
     needs: essais
@@ -73,6 +80,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Construire pour les deux
+        id: ranger
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -85,3 +93,17 @@ jobs:
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
+      - name: Résumer
+        if: github.event_name == 'push'
+        env:
+          EMPREINTE: ${{ steps.ranger.outputs.digest }}
+        run: |
+          {
+            echo "### Version $VERSION rangée"
+            echo
+            echo "| Quoi | Valeur |"
+            echo "| --- | --- |"
+            echo "| Image | \`$IMAGE:$VERSION\` |"
+            echo "| Empreinte | \`$EMPREINTE\` |"
+            echo "| Changement | $(git log -1 --format='%h, %an, %cs') |"
+          } >> "$GITHUB_STEP_SUMMARY"
