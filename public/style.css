@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #3b2a1a; background: #fbf5ea; line-height: 1.6; }
+h1 { color: #9a4a1c; }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: 0.25rem; font-weight: 600; }
+input, select, button { font: inherit; padding: 0.6rem; border: 1px solid #b89b7a; border-radius: 0.4rem; background: #fff; }
+button { background: #9a4a1c; color: #fff; border-color: #9a4a1c; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #dccbb2; }
+footer { margin-top: 3rem; font-size: 0.85rem; color: #6d5540; }
