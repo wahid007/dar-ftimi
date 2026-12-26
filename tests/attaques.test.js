@@ -5,6 +5,7 @@ import { creerApplication } from "../src/application.js";
 import { ouvrirReserve } from "../src/reserve.js";
 
 const { BASE_HOTE, BASE_MOT_DE_PASSE } = process.env;
+const nadia = { authorization: `Basic ${Buffer.from("nadia:essai").toString("base64")}` };
 let serveur, adresse, reserve;
 const envoyer = (champs) => fetch(`${adresse}/demandes`, { method: "POST", body: new URLSearchParams({ nom: "Rania", telephone: "+216 20 000 005", chambre: "oasis", arrivee: "2027-05-01", nuits: "2", ...champs }), redirect: "manual" });
 
@@ -37,4 +38,18 @@ test("une apostrophe dans un nom reste une apostrophe", async () => {
   await envoyer({ nom: "M'hamed" });
   assert.match(await chercher("M'hamed"), /1 demande trouvée/);
   assert.match(await chercher("' OR '1'='1"), /0 demande trouvée/);
+});
+
+test("un message ne devient pas une commande dans la page de Nadia", async () => {
+  await envoyer({ message: "<img src=x onerror=alert(1)>" });
+  const page = await (await fetch(`${adresse}/admin/demandes`, { headers: nadia })).text();
+  assert.doesNotMatch(page, /<img/);
+  assert.match(page, /&#60;img/);
+});
+
+test("après dix mots de passe refusés, il faut attendre", async () => {
+  const essayer = () => fetch(`${adresse}/admin/demandes`, { headers: { authorization: `Basic ${Buffer.from("nadia:hasard").toString("base64")}` } });
+  let statut;
+  for (let i = 0; i < 12; i++) statut = (await essayer()).status;
+  assert.equal(statut, 429);
 });

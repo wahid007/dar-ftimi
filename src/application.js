@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { hostname } from "node:os";
 import express from "express";
+import { rateLimit } from "express-rate-limit";
 import XLSX from "xlsx";
 import { espaceClient } from "./client.js";
 import { accueil, CHAMBRES, demandes, refus } from "./pages.js";
@@ -18,15 +19,24 @@ const lireDemande = ({ nom = "", telephone = "", chambre, arrivee = "", nuits, m
   return { demande };
 };
 
+// Ce que le navigateur a le droit de faire avec nos pages : presque rien
+const ENTETES = {
+  "Content-Security-Policy": "default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+};
+
 export const creerApplication = ({ reserve, motDePasse, version }) => {
   const application = express();
   application.disable("x-powered-by");
   application.use((demande, reponse, suite) => {
     reponse.on("finish", () => console.log(`${demande.method} ${demande.originalUrl} ${reponse.statusCode}`));
+    reponse.set(ENTETES);
     suite();
   });
   application.use(express.static("public"));
   application.use(express.urlencoded({ extended: false, limit: "10kb" }));
+
+  // Dix essais par quart d'heure et par visiteur, puis il faut attendre
+  const frein = (options) => rateLimit({ windowMs: 15 * 60_000, limit: 10, message: "Trop d'essais. Revenez dans un quart d'heure.\n", ...options });
 
   application.get("/", (_, reponse) => reponse.send(accueil({ version, machine: hostname() })));
   application.post("/demandes", async (demande, reponse) => {
@@ -35,10 +45,10 @@ export const creerApplication = ({ reserve, motDePasse, version }) => {
     reponse.redirect(303, `/reservations/${await reserve.ajouter(lu.demande)}`);
   });
 
-  espaceClient(application, reserve);
+  espaceClient(application, reserve, frein());
 
   // L'espace de Nadia : tout ce qui commence par /admin passe par ici, y compris les pages qui n'existent pas encore
-  application.use("/admin", (demande, reponse, suite) => {
+  application.use("/admin", frein({ skipSuccessfulRequests: true }), (demande, reponse, suite) => {
     const recu = Buffer.from((demande.get("authorization") ?? "").replace(/^Basic /, ""), "base64");
     if (pareils(recu, Buffer.from(`nadia:${motDePasse}`))) return suite();
     if (recu.length > 0) console.log("Mot de passe refusé");
