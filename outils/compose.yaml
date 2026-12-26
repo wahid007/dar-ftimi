@@ -20,5 +20,12 @@ services:
       - ./exceptions.yaml:/exceptions.yaml:ro
       - failles:/root/.cache
 
+  # La liste de tout ce que contient l'image
+  inventaire:
+    image: anchore/syft:v1.58.0@sha256:1be4f32a53fdf0e20751603b88a26853044648089a017cc5cad7f5778a9fda03
+    command: [/image.tar, -o, spdx-json, --quiet]
+    volumes:
+      - ../image.tar:/image.tar:ro
+
 volumes:
   failles:
