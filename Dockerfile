@@ -1,5 +1,5 @@
 # 1. Vérifier
-FROM python:3.14-slim AS essais
+FROM python:3.15-slim AS essais
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --root-user-action=ignore -r requirements.txt ruff
@@ -7,7 +7,7 @@ COPY . .
 RUN ruff check . && python -m unittest
 
 # 2. Livrer
-FROM python:3.14-slim
+FROM python:3.15-slim
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --root-user-action=ignore -r requirements.txt && install -d -o 10001 /donnees
