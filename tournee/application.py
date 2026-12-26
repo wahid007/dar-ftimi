@@ -1,10 +1,10 @@
 """Les pages de La Tournée."""
-import os
 from datetime import datetime
 
 from flask import Flask, Response, redirect, render_template, request
 
 from tournee.base import ouvrir
+from tournee.reglages import reglage
 
 
 def aujourdhui():
@@ -13,7 +13,7 @@ def aujourdhui():
 
 def creer_application():
     application = Flask(__name__)
-    mot_de_passe = os.environ.get("MOT_DE_PASSE", "bizerte")
+    mot_de_passe = reglage("MOT_DE_PASSE")
 
     @application.before_request
     def demander_le_mot_de_passe():
@@ -57,5 +57,11 @@ def creer_application():
         with ouvrir() as base:
             visites = base.execute("SELECT * FROM visites WHERE jour >= ? ORDER BY jour, heure", [aujourdhui()]).fetchall()
         return Response(render_template("calendrier.ics", visites=visites), mimetype="text/calendar")
+
+    @application.get("/pret")
+    def pret():
+        with ouvrir() as base:
+            base.execute("SELECT count(*) FROM visites")
+        return "prêt\n"
 
     return application
