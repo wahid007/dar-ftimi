@@ -5,6 +5,7 @@ import unittest
 
 os.environ["DONNEES"] = tempfile.mkdtemp()
 os.environ["MOT_DE_PASSE"] = "essai"
+os.environ["JETON_CALENDRIER"] = "jeton-essai"
 
 from tournee.application import creer_application
 

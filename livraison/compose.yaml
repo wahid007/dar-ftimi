@@ -7,8 +7,9 @@ services:
       - "127.0.0.1:${PORT:-8000}:8000"
     environment:
       MOT_DE_PASSE_FILE: /run/secrets/equipe
+      JETON_CALENDRIER_FILE: /run/secrets/calendrier
       TZ: Africa/Tunis
-    secrets: [equipe]
+    secrets: [equipe, calendrier]
     volumes:
       - visites:/donnees
     restart: unless-stopped
@@ -26,3 +27,5 @@ volumes:
 secrets:
   equipe:
     file: ./secrets/equipe.txt
+  calendrier:
+    file: ./secrets/calendrier.txt
