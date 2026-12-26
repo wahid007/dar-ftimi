@@ -1,0 +1,28 @@
+name: la-tournee
+
+services:
+  site:
+    image: ${IMAGE:?donnez IMAGE, le nom complet de l'image}
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      MOT_DE_PASSE_FILE: /run/secrets/equipe
+      TZ: Africa/Tunis
+    secrets: [equipe]
+    volumes:
+      - visites:/donnees
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+volumes:
+  visites:
+
+secrets:
+  equipe:
+    file: ./secrets/equipe.txt
