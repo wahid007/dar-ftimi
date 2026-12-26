@@ -46,3 +46,10 @@ test("un message ne devient pas une commande dans la page de Nadia", async () =>
   assert.doesNotMatch(page, /<img/);
   assert.match(page, /&#60;img/);
 });
+
+test("après dix mots de passe refusés, il faut attendre", async () => {
+  const essayer = () => fetch(`${adresse}/admin/demandes`, { headers: { authorization: `Basic ${Buffer.from("nadia:hasard").toString("base64")}` } });
+  let statut;
+  for (let i = 0; i < 12; i++) statut = (await essayer()).status;
+  assert.equal(statut, 429);
+});
