@@ -4,3 +4,6 @@ secrets
 *.sql
 essais.xml
 .maison
+image.tar
+controle.json
+inventaire.json
