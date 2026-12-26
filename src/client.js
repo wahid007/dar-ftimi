@@ -1,24 +1,16 @@
-// L'espace client : revoir sa demande, ou la retrouver avec son nom (Farès)
-import pg from "pg";
+// L'espace client : revoir sa demande, ou la retrouver avec son nom et son téléphone
 import { reservation, retrouver } from "./pages.js";
-import { reglage } from "./reglages.js";
 
-export const espaceClient = (application, reserve) => {
-  // Ma propre connexion, pour ne pas toucher à la réserve d'Inès
-  const base = reserve.ou === "en mémoire" ? null : new pg.Pool({ host: process.env.BASE_HOTE, user: "darftimi", database: "darftimi", password: reglage("BASE_MOT_DE_PASSE") });
-
-  application.get("/reservations/:numero", async (demande, reponse, suite) => {
-    const trouvee = await reserve.lire(Number(demande.params.numero));
+export const espaceClient = (application, reserve, frein) => {
+  application.get("/reservations/:jeton", async (demande, reponse, suite) => {
+    const trouvee = await reserve.lire(demande.params.jeton);
     if (!trouvee) return suite();
     reponse.send(reservation(trouvee));
   });
 
-  application.get("/retrouver", async (demande, reponse) => {
-    const nom = String(demande.query.nom ?? "").trim();
-    if (!nom) return reponse.send(retrouver("", []));
-    const trouvees = base
-      ? (await base.query(`SELECT * FROM demandes WHERE nom = '${nom}' ORDER BY arrivee`)).rows
-      : (await reserve.lister()).filter((d) => d.nom === nom);
-    reponse.send(retrouver(nom, trouvees));
+  application.get("/retrouver", (_, reponse) => reponse.send(retrouver()));
+  application.post("/retrouver", frein, async (demande, reponse) => {
+    const { nom = "", telephone = "" } = demande.body ?? {};
+    reponse.send(retrouver(await reserve.retrouver(String(nom).trim(), String(telephone).trim())));
   });
 };
