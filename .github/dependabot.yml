@@ -13,3 +13,8 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+  - package-ecosystem: docker-compose
+    directory: /outils
+    schedule: { interval: weekly }
+    groups: { outils: { patterns: ["*"] } }
+    cooldown: { default-days: 7 }
