@@ -12,6 +12,7 @@ const enMemoire = () => {
       return jeton;
     },
     lire: async (jeton) => demandes.find((demande) => demande.jeton === jeton),
+    retrouver: async (nom, telephone) => demandes.filter((demande) => demande.nom === nom && demande.telephone === telephone),
     lister: async () => [...demandes].sort((a, b) => a.arrivee.localeCompare(b.arrivee)),
     repond: async () => true,
     fermer: async () => {},
@@ -41,6 +42,7 @@ const enBase = async (hote, motDePasse) => {
     ajouter: async ({ nom, telephone, chambre, arrivee, nuits, message }) =>
       (await base.query("INSERT INTO demandes (nom, telephone, chambre, arrivee, nuits, message) VALUES ($1, $2, $3, $4, $5, $6) RETURNING jeton", [nom, telephone, chambre, arrivee, nuits, message])).rows[0].jeton,
     lire: async (jeton) => (await base.query(`SELECT ${COLONNES} FROM demandes WHERE jeton = $1`, [jeton])).rows[0],
+    retrouver: async (nom, telephone) => (await base.query(`SELECT ${COLONNES} FROM demandes WHERE nom = $1 AND telephone = $2 ORDER BY arrivee`, [nom, telephone])).rows,
     lister: async () => (await base.query(`SELECT ${COLONNES} FROM demandes ORDER BY arrivee LIMIT 100`)).rows,
     repond: () => base.query("SELECT 1").then(() => true, () => false),
     fermer: () => base.end(),
