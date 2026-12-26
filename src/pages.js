@@ -52,15 +52,16 @@ const fiche = (d) => `  <dl>
 
 export const reservation = (d) => page("Ma demande", `  <h1>Demande n° ${d.id}</h1>\n  <p>Nadia vous répond dans la journée. Gardez l'adresse de cette page pour y revenir.</p>\n${fiche(d)}\n  <p><a href="/">Retour à l'accueil</a></p>`);
 
-export const retrouver = (nom, liste) =>
+export const retrouver = (liste) =>
   page(
     "Retrouver ma demande",
     `  <h1>Retrouver ma demande</h1>
-  <form action="/retrouver">
-    <label>Le nom donné <input name="nom" value="${propre(nom)}" required></label>
+  <form method="post" action="/retrouver">
+    <label>Le nom donné <input name="nom" required autocomplete="name"></label>
+    <label>Le téléphone donné <input name="telephone" type="tel" required autocomplete="tel"></label>
     <button>Chercher</button>
   </form>
-${nom ? `  <p>${liste.length} demande${liste.length > 1 ? "s" : ""} trouvée${liste.length > 1 ? "s" : ""}</p>\n${liste.map(fiche).join("\n")}` : ""}`,
+${liste ? `  <p>${liste.length} demande${liste.length > 1 ? "s" : ""} trouvée${liste.length > 1 ? "s" : ""}</p>\n${liste.map(fiche).join("\n")}` : ""}`,
   );
 
 export const demandes = (liste) =>

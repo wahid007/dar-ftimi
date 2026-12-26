@@ -31,3 +31,10 @@ test("rien de ce qui est à Nadia ne s'ouvre sans mot de passe", async () => {
 test("le site ne raconte pas ses réglages", async () => {
   assert.equal((await fetch(`${adresse}/etat`)).status, 404);
 });
+
+test("une apostrophe dans un nom reste une apostrophe", async () => {
+  const chercher = async (nom) => (await fetch(`${adresse}/retrouver`, { method: "POST", body: new URLSearchParams({ nom, telephone: "+216 20 000 005" }) })).text();
+  await envoyer({ nom: "M'hamed" });
+  assert.match(await chercher("M'hamed"), /1 demande trouvée/);
+  assert.match(await chercher("' OR '1'='1"), /0 demande trouvée/);
+});
