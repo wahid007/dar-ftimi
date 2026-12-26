@@ -17,7 +17,7 @@ def creer_application():
 
     @application.before_request
     def demander_le_mot_de_passe():
-        if not request.path.startswith("/tournee"):
+        if not request.path.startswith("/tournees"):
             return None
         recu = request.authorization
         if recu and recu.username == "equipe" and recu.password == mot_de_passe:
