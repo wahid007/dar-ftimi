@@ -54,7 +54,7 @@ jobs:
           retention-days: 7
 
   image:
-    needs: essais
+    needs: [essais, controles]
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -132,3 +132,13 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Déplacer l'étiquette production
         run: docker buildx imagetools create -t "$IMAGE:production" "$IMAGE@$EMPREINTE"
+
+  controles:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Un secret oublié ?
+        run: docker compose -f outils/compose.yaml run --rm secrets
