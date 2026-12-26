@@ -1,11 +1,8 @@
-import moment from "moment";
-import "moment/locale/fr.js";
-
 export const CHAMBRES = { jasmin: "Jasmin", palmier: "Palmier", oasis: "Oasis" };
 
 const propre = (texte) => String(texte).replace(/[&<>"']/g, (signe) => `&#${signe.charCodeAt(0)};`);
 
-const jour = (date) => moment(date).format("D MMMM YYYY");
+const jour = (date) => new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const page = (titre, corps) => `<!doctype html>
 <html lang="fr">
