@@ -7,8 +7,8 @@ export const espaceClient = (application, reserve) => {
   // Ma propre connexion, pour ne pas toucher à la réserve d'Inès
   const base = reserve.ou === "en mémoire" ? null : new pg.Pool({ host: process.env.BASE_HOTE, user: "darftimi", database: "darftimi", password: reglage("BASE_MOT_DE_PASSE") });
 
-  application.get("/reservations/:numero", async (demande, reponse, suite) => {
-    const trouvee = await reserve.lire(Number(demande.params.numero));
+  application.get("/reservations/:jeton", async (demande, reponse, suite) => {
+    const trouvee = await reserve.lire(demande.params.jeton);
     if (!trouvee) return suite();
     reponse.send(reservation(trouvee));
   });
