@@ -1,19 +1,32 @@
+![Chaîne](https://github.com/wahid007/la-tournee/actions/workflows/chaine.yml/badge.svg)
+
 # La Tournée
 
-Chaque midi, douze bénévoles portent un repas à des personnes âgées qui vivent seules, à Bizerte.
-Le site montre qui voir, où, et à quelle heure. À 14 h, on téléphone aux personnes que personne n'a vues.
+Chaque midi, douze bénévoles portent un repas à des personnes âgées qui vivent seules, à Bizerte. Ce site leur dit qui voir, où, et comment
+entrer. À 14 h, l'association téléphone aux personnes que personne n'a vues.
+
+Il tourne sur une seule machine, avec Docker Compose. GitHub construit et vérifie chaque version ; la machine vient la chercher, sauf entre
+11 h et 14 h, quand les bénévoles sont en route.
 
 L'association, les personnes et les adresses sont inventées.
 
-## Lancer
+## L'essayer chez soi
+
+Il faut Docker, et rien d'autre.
 
 ```bash
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m tournee.exemple
-.venv/bin/python -m tournee
+docker build -t la-tournee .
+docker run -d --rm --name la-tournee -p 127.0.0.1:8000:8000 -e MOT_DE_PASSE=essai -e JETON_CALENDRIER=essai la-tournee
+docker exec la-tournee python -m tournee.exemple
 ```
 
-Puis <http://localhost:5000>. Le nom : `equipe`. Le mot de passe : celui du groupe.
+Puis <http://localhost:8000>. Nom : `equipe`. Mot de passe : `essai`. Pour arrêter : `docker stop la-tournee`.
 
-Skander, un dimanche soir
+## Le reste
+
+- Ce qui est protégé, et comment le vérifier : [SECURITE.md](SECURITE.md)
+- Ce qui peut arriver : [MENACES.md](MENACES.md)
+- Que faire une mauvaise nuit : [INCIDENT.md](INCIDENT.md)
+- L'installer sur un serveur : `sudo bash livraison/installer.sh la-tournee`
+
+La première version est de Skander. La chaîne est de Yosra.
