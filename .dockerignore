@@ -1,6 +1,13 @@
 .git
 .github
-donnees
-secrets
+.venv
 **/__pycache__
+donnees
+docs
+livraison
+outils
 *.md
+Dockerfile
+.dockerignore
+image.tar
+inventaire.json
