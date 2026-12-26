@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//La Tournee//FR
+{%- for visite in visites %}
+BEGIN:VEVENT
+UID:{{ visite.id }}@la-tournee
+DTSTART:{{ visite.jour | replace("-", "") }}T{{ visite.heure | replace(":", "") }}00
+SUMMARY:{{ visite.personne }}
+LOCATION:{{ visite.adresse }}
+DESCRIPTION:{{ visite.acces }}
+END:VEVENT
+{%- endfor %}
+END:VCALENDAR
