@@ -1,0 +1,12 @@
+# Les outils de contrôle, figés par leur empreinte. Le même geste chez vous et dans la chaîne :
+#   docker compose -f outils/compose.yaml run --rm secrets
+# Chacun travaille dans une boîte : il ne reçoit que le fichier à contrôler, jamais une clé.
+name: controles
+
+services:
+  # Un secret dans les fichiers ou dans l'histoire ?
+  secrets:
+    image: ghcr.io/betterleaks/betterleaks:v2.0.3@sha256:71cbc4c4a4e5778ee99f178c0ddd1cfd5c7df2619c95b159fe3514e0dab27cf3
+    command: [git, /depot, --redact, --no-banner, --confidence=high, --ignore-file=/depot/outils/faux-secrets.txt]
+    volumes:
+      - ..:/depot:ro
