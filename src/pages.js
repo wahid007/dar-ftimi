@@ -1,11 +1,8 @@
-import moment from "moment";
-import "moment/locale/fr.js";
-
 export const CHAMBRES = { jasmin: "Jasmin", palmier: "Palmier", oasis: "Oasis" };
 
 const propre = (texte) => String(texte).replace(/[&<>"']/g, (signe) => `&#${signe.charCodeAt(0)};`);
 
-const jour = (date) => moment(date).format("D MMMM YYYY");
+const jour = (date) => new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const page = (titre, corps) => `<!doctype html>
 <html lang="fr">
@@ -68,7 +65,7 @@ export const demandes = (liste) =>
   page(
     "Demandes",
     `  <h1>Demandes reçues : ${liste.length}</h1>
-  <p><a href="/admin/export">Télécharger pour Excel</a></p>
+  <p><a href="/admin/export">Télécharger la liste</a></p>
   <table>
     <tr><th>Nom</th><th>Téléphone</th><th>Chambre</th><th>Arrivée</th><th>Nuits</th><th>Message</th></tr>
 ${liste.map((d) => `    <tr><td>${propre(d.nom)}</td><td>${propre(d.telephone)}</td><td>${propre(CHAMBRES[d.chambre])}</td><td>${jour(d.arrivee)}</td><td>${d.nuits}</td><td>${propre(d.message)}</td></tr>`).join("\n")}
