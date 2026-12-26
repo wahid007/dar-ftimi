@@ -4,8 +4,8 @@ Une porte que l'on n'a jamais vue fermée n'existe pas. Pour chacune : ce que j'
 
 | Porte | Ce que j'ai envoyé | Ce qu'elle a répondu | Lien, date |
 | --- | --- | --- | --- |
-| Essais | À REMPLIR | | |
-| `main` fermée | À REMPLIR | | |
+| Essais | `/tournees` au lieu de `/tournee` : la liste s'ouvrait à tous | « Il faut le mot de passe » ne passe plus | demande nº 1 |
+| `main` fermée | La fusion de cette même demande | GitHub refuse la fusion | demande nº 1 |
 | Secrets | À REMPLIR | | |
 | Analyse du code | À REMPLIR | | |
 | Image | À REMPLIR | | |
