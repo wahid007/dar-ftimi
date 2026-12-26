@@ -6,3 +6,6 @@ node_modules
 Dockerfile
 .dockerignore
 .maison
+image.tar
+controle.json
+inventaire.json
