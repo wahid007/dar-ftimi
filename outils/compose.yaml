@@ -27,5 +27,13 @@ services:
     volumes:
       - ../image.tar:/image.tar:ro
 
+  # Le site en marche, vu par un robot qui le visite
+  visite:
+    image: ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+    command: [zap-baseline.py, -t, "http://localhost:3999", -c, visite.conf]
+    network_mode: host
+    volumes:
+      - ./visite.conf:/zap/wrk/visite.conf:ro
+
 volumes:
   failles:
