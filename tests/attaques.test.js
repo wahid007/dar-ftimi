@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { creerApplication } from "../src/application.js";
+import { enCsv } from "../src/export.js";
 import { ouvrirReserve } from "../src/reserve.js";
 
 const { BASE_HOTE, BASE_MOT_DE_PASSE } = process.env;
@@ -52,4 +53,8 @@ test("après dix mots de passe refusés, il faut attendre", async () => {
   let statut;
   for (let i = 0; i < 12; i++) statut = (await essayer()).status;
   assert.equal(statut, 429);
+});
+
+test("un nom ne devient pas une formule dans le tableur", () => {
+  assert.match(enCsv([{ nom: '=HYPERLINK("http://exemple.test")' }]), /"'=HYPERLINK\(""http/);
 });
