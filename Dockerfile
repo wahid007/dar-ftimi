@@ -1,7 +1,7 @@
 # 1. Vérifier
 FROM --platform=$BUILDPLATFORM node:26-slim AS essais
 WORKDIR /app
-COPY package*.json ./
+COPY package*.json .npmrc ./
 RUN npm ci
 COPY . .
 RUN npm run lint && npm test
@@ -10,7 +10,7 @@ RUN npm run lint && npm test
 FROM node:26
 ENV NODE_ENV=production
 WORKDIR /app
-COPY package*.json ./
+COPY package*.json .npmrc ./
 RUN npm ci --omit=dev
 COPY --from=essais /app/src ./src
 COPY --from=essais /app/public ./public
