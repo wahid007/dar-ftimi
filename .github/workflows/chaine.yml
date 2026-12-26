@@ -76,6 +76,10 @@ jobs:
           cache-from: type=gha
       - name: Essayer
         run: bash outils/essayer-image.sh "$IMAGE:$VERSION"
+      - name: Contrôler
+        run: |
+          docker save "$IMAGE:$VERSION" -o image.tar
+          docker compose -f outils/compose.yaml run --rm image
       - name: Ouvrir le registre
         if: github.event_name == 'push'
         uses: docker/login-action@v4.8.0
