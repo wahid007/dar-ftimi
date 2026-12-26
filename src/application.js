@@ -22,6 +22,10 @@ const lireDemande = ({ nom = "", telephone = "", chambre, arrivee = "", nuits, m
 // Ce que le navigateur a le droit de faire avec nos pages : presque rien
 const ENTETES = {
   "Content-Security-Policy": "default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Permissions-Policy": "camera=(), geolocation=(), microphone=()",
+  "Cache-Control": "no-store",
 };
 
 export const creerApplication = ({ reserve, motDePasse, version }) => {
