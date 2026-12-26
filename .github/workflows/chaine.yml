@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE: ghcr.io/votre-nom/dar-ftimi-securite
+  IMAGE: ghcr.io/wahid007/dar-ftimi-securite
   VERSION: ${{ github.run_number }}
 
 jobs:
