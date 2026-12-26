@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Tournée</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>La Tournée d'aujourd'hui</h1>
+  <p class="restent">{{ restent }} repas pas encore déposé{{ "s" if restent > 1 }}</p>
+  <ul>
+{%- for visite in visites %}
+    <li>
+      <strong>{{ visite.heure }} · {{ visite.personne }}</strong><br>
+      {{ visite.adresse }}<br>
+      <em>{{ visite.acces }}</em><br>
+      {% if visite.depose_a %}Déposé à {{ visite.depose_a }}{% else %}<a href="/depose/{{ visite.id }}">Repas déposé</a>{% endif %}
+    </li>
+{%- endfor %}
+  </ul>
+  <h2>Ajouter une visite</h2>
+  <form method="post" action="/tournee">
+    <label>Heure <input name="heure" type="time" required></label>
+    <label>Personne <input name="personne" required maxlength="80"></label>
+    <label>Adresse <input name="adresse" required maxlength="120"></label>
+    <label>Pour entrer <input name="acces" required maxlength="120"></label>
+    <button>Ajouter</button>
+  </form>
+</body>
+</html>
