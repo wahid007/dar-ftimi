@@ -13,9 +13,8 @@
   },
   "dependencies": {
     "express": "^5.1.0",
-    "moment": "^2.29.1",
-    "pg": "^8.16.0",
-    "xlsx": "^0.18.5"
+    "express-rate-limit": "^8.7.6",
+    "pg": "^8.16.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",

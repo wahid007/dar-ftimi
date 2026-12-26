@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE: ghcr.io/votre-nom/dar-ftimi-securite
+  IMAGE: ghcr.io/wahid007/dar-ftimi-securite
 
 jobs:
   revenir:
