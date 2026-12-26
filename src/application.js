@@ -32,7 +32,7 @@ export const creerApplication = ({ reserve, motDePasse, version }) => {
   const application = express();
   application.disable("x-powered-by");
   application.use((demande, reponse, suite) => {
-    reponse.on("finish", () => console.log(`${demande.method} ${demande.originalUrl} ${reponse.statusCode}`));
+    reponse.on("finish", () => console.log(`${demande.method} ${demande.path.replace(/^\/reservations\/.*/, "/reservations/…")} ${reponse.statusCode}`));
     reponse.set(ENTETES);
     suite();
   });

@@ -58,3 +58,12 @@ test("après dix mots de passe refusés, il faut attendre", async () => {
 test("un nom ne devient pas une formule dans le tableur", () => {
   assert.match(enCsv([{ nom: '=HYPERLINK("http://exemple.test")' }]), /"'=HYPERLINK\(""http/);
 });
+
+test("le journal ne garde pas l'adresse d'une demande", async (essai) => {
+  const lignes = [];
+  essai.mock.method(console, "log", (ligne) => lignes.push(ligne));
+  const adresse = await envoyer({ nom: "Hichem" });
+  await fetch(adresse);
+  assert.ok(lignes.some((ligne) => ligne.includes("/reservations/…")));
+  assert.ok(!lignes.some((ligne) => ligne.includes(adresse.split("/").pop())));
+});
