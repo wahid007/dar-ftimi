@@ -1,3 +1,6 @@
-donnees/
-.venv/
-__pycache__/
+.venv
+__pycache__
+donnees
+secrets
+image.tar
+inventaire.json
