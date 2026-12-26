@@ -20,16 +20,23 @@ test("la page d'accueil montre les trois chambres", async () => {
 });
 
 test("une demande complète arrive chez Nadia", async () => {
-  const reponse = await envoyer({ nom: "Leïla <b>", chambre: "jasmin", arrivee: "2027-03-20", nuits: "2" });
+  const reponse = await envoyer({ nom: "Leïla <b>", telephone: "+216 20 000 001", chambre: "jasmin", arrivee: "2027-03-20", nuits: "2" });
   assert.equal(reponse.status, 303);
   const page = await (await fetch(`${adresse}/admin/demandes`, { headers: nadia })).text();
   assert.match(page, /Leïla &#60;b&#62;/);
 });
 
 test("une demande de trente nuits est refusée", async () => {
-  assert.equal((await envoyer({ nom: "Sami", chambre: "oasis", arrivee: "2027-03-20", nuits: "30" })).status, 400);
+  assert.equal((await envoyer({ nom: "Sami", telephone: "+216 20 000 002", chambre: "oasis", arrivee: "2027-03-20", nuits: "30" })).status, 400);
 });
 
 test("les demandes sont fermées sans mot de passe", async () => {
   assert.equal((await fetch(`${adresse}/admin/demandes`)).status, 401);
+});
+
+test("un client revoit sa demande, et la retrouve avec son nom", async () => {
+  const reponse = await envoyer({ nom: "Sami", telephone: "+216 20 000 002", chambre: "oasis", arrivee: "2027-04-02", nuits: "3" });
+  const page = await (await fetch(adresse + reponse.headers.get("location"))).text();
+  assert.match(page, /Sami/);
+  assert.match(await (await fetch(`${adresse}/retrouver?nom=Sami`)).text(), /1 demande trouvée/);
 });

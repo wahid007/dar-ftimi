@@ -1,0 +1,46 @@
+name: Revenir
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de la version à remettre"
+        required: true
+        type: string
+      raison:
+        description: "Pourquoi, en une phrase"
+        required: true
+        type: string
+
+run-name: "Revenir à la version ${{ inputs.version }} · ${{ inputs.raison }}"
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/votre-nom/dar-ftimi
+
+jobs:
+  revenir:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    environment: production
+    concurrency: production
+    permissions:
+      packages: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Est-ce bien un numéro ?
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+$ ]] || { echo "::error::Je veux un numéro, comme 21"; exit 1; }
+      - name: Ouvrir le registre
+        uses: docker/login-action@v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Cette version existe-t-elle ?
+        run: docker buildx imagetools inspect "$IMAGE:$VERSION" > /dev/null
+      - name: Déplacer l'étiquette production
+        run: docker buildx imagetools create -t "$IMAGE:production" "$IMAGE:$VERSION"

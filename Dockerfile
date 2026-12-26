@@ -6,8 +6,8 @@ RUN npm ci
 COPY . .
 RUN npm run lint && npm test
 
-# 2. Livrer
-FROM node:26-slim
+# 2. Livrer (l'image complète : il me manquait curl pour chercher une panne. Farès)
+FROM node:26
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package*.json ./

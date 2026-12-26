@@ -1,3 +1,5 @@
+![Chaîne](https://github.com/votre-nom/dar-ftimi/actions/workflows/chaine.yml/badge.svg)
+
 # Dar Ftimi
 
 Le site d'une maison d'hôtes à Tozeur : on y demande une chambre, Nadia lit les demandes.
