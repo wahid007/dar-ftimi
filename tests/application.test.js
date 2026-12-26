@@ -34,9 +34,11 @@ test("les demandes sont fermées sans mot de passe", async () => {
   assert.equal((await fetch(`${adresse}/admin/demandes`)).status, 401);
 });
 
-test("un client revoit sa demande, et la retrouve avec son nom", async () => {
+test("un client revoit sa demande, et la retrouve avec son nom et son téléphone", async () => {
   const reponse = await envoyer({ nom: "Sami", telephone: "+216 20 000 002", chambre: "oasis", arrivee: "2027-04-02", nuits: "3" });
   const page = await (await fetch(adresse + reponse.headers.get("location"))).text();
   assert.match(page, /Sami/);
-  assert.match(await (await fetch(`${adresse}/retrouver?nom=Sami`)).text(), /1 demande trouvée/);
+  const chercher = async (telephone) => (await fetch(`${adresse}/retrouver`, { method: "POST", body: new URLSearchParams({ nom: "Sami", telephone }) })).text();
+  assert.match(await chercher("+216 20 000 002"), /1 demande trouvée/);
+  assert.match(await chercher("+216 20 000 009"), /0 demande trouvée/);
 });
