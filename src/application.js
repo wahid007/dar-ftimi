@@ -2,8 +2,8 @@ import { timingSafeEqual } from "node:crypto";
 import { hostname } from "node:os";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
-import XLSX from "xlsx";
 import { espaceClient } from "./client.js";
+import { enCsv } from "./export.js";
 import { accueil, CHAMBRES, demandes, refus } from "./pages.js";
 
 const pareils = (a, b) => a.length === b.length && timingSafeEqual(a, b);
@@ -55,11 +55,7 @@ export const creerApplication = ({ reserve, motDePasse, version }) => {
     reponse.status(401).set("WWW-Authenticate", 'Basic realm="Dar Ftimi"').type("text").send("Mot de passe demandé\n");
   });
   application.get("/admin/demandes", async (_, reponse) => reponse.send(demandes(await reserve.lister())));
-  application.get("/admin/export", async (_, reponse) => {
-    const classeur = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(classeur, XLSX.utils.json_to_sheet(await reserve.lister()), "Demandes");
-    reponse.attachment("demandes.xlsx").send(XLSX.write(classeur, { type: "buffer", bookType: "xlsx" }));
-  });
+  application.get("/admin/export", async (_, reponse) => reponse.attachment("demandes.csv").send(enCsv(await reserve.lister())));
 
   // Deux questions différentes : « es-tu vivant ? » et « peux-tu travailler ? »
   application.get("/sante", (_, reponse) => reponse.type("text").send("ok\n"));

@@ -65,7 +65,7 @@ export const demandes = (liste) =>
   page(
     "Demandes",
     `  <h1>Demandes reçues : ${liste.length}</h1>
-  <p><a href="/admin/export">Télécharger pour Excel</a></p>
+  <p><a href="/admin/export">Télécharger la liste</a></p>
   <table>
     <tr><th>Nom</th><th>Téléphone</th><th>Chambre</th><th>Arrivée</th><th>Nuits</th><th>Message</th></tr>
 ${liste.map((d) => `    <tr><td>${propre(d.nom)}</td><td>${propre(d.telephone)}</td><td>${propre(CHAMBRES[d.chambre])}</td><td>${jour(d.arrivee)}</td><td>${d.nuits}</td><td>${propre(d.message)}</td></tr>`).join("\n")}

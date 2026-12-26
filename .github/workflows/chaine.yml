@@ -142,3 +142,6 @@ jobs:
           fetch-depth: 0
       - name: Un secret oublié ?
         run: docker compose -f outils/compose.yaml run --rm secrets
+      - name: Une bibliothèque dangereuse ?
+        if: ${{ !cancelled() }}
+        run: npm audit --omit=dev --audit-level=high
