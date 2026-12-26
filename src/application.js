@@ -18,11 +18,17 @@ const lireDemande = ({ nom = "", telephone = "", chambre, arrivee = "", nuits, m
   return { demande };
 };
 
+// Ce que le navigateur a le droit de faire avec nos pages : presque rien
+const ENTETES = {
+  "Content-Security-Policy": "default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+};
+
 export const creerApplication = ({ reserve, motDePasse, version }) => {
   const application = express();
   application.disable("x-powered-by");
   application.use((demande, reponse, suite) => {
     reponse.on("finish", () => console.log(`${demande.method} ${demande.originalUrl} ${reponse.statusCode}`));
+    reponse.set(ENTETES);
     suite();
   });
   application.use(express.static("public"));

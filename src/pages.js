@@ -71,6 +71,6 @@ export const demandes = (liste) =>
   <p><a href="/admin/export">Télécharger pour Excel</a></p>
   <table>
     <tr><th>Nom</th><th>Téléphone</th><th>Chambre</th><th>Arrivée</th><th>Nuits</th><th>Message</th></tr>
-${liste.map((d) => `    <tr><td>${propre(d.nom)}</td><td>${propre(d.telephone)}</td><td>${propre(CHAMBRES[d.chambre])}</td><td>${jour(d.arrivee)}</td><td>${d.nuits}</td><td>${d.message}</td></tr>`).join("\n")}
+${liste.map((d) => `    <tr><td>${propre(d.nom)}</td><td>${propre(d.telephone)}</td><td>${propre(CHAMBRES[d.chambre])}</td><td>${jour(d.arrivee)}</td><td>${d.nuits}</td><td>${propre(d.message)}</td></tr>`).join("\n")}
   </table>`,
   );
