@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Les repas d'aujourd'hui</h1>
+  <h1>La Tournée d'aujourd'hui</h1>
   <p class="restent">{{ restent }} repas pas encore déposé{{ "s" if restent > 1 }}</p>
   <ul>
 {%- for visite in visites %}
@@ -15,7 +15,7 @@
       <strong>{{ visite.heure }} · {{ visite.personne }}</strong><br>
       {{ visite.adresse }}<br>
       <em>{{ visite.acces }}</em><br>
-      {% if visite.depose_a %}Déposé à {{ visite.depose_a }}{% else %}<a href="/depose/{{ visite.id }}">Repas déposé</a>{% endif %}
+      {% if visite.depose_a %}Déposé à {{ visite.depose_a }}{% else %}<form method="post" action="/tournee/{{ visite.id }}/depose"><button>Repas déposé</button></form>{% endif %}
     </li>
 {%- endfor %}
   </ul>
@@ -27,5 +27,6 @@
     <label>Pour entrer <input name="acces" required maxlength="120"></label>
     <button>Ajouter</button>
   </form>
+  <footer>Version {{ version }}</footer>
 </body>
 </html>
