@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"] } }
+    cooldown: { default-days: 7 }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: docker-compose
+    directory: /outils
+    schedule: { interval: weekly }
+    groups: { outils: { patterns: ["*"] } }
+    cooldown: { default-days: 7 }
+  # À REMPLIR : npm, ou pip, selon votre application
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups: { bibliotheques: { patterns: ["*"] } }
+    cooldown: { default-days: 7 }

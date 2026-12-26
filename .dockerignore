@@ -1,0 +1,6 @@
+.git
+.github
+donnees
+secrets
+**/__pycache__
+*.md
