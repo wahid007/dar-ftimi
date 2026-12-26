@@ -1,0 +1,13 @@
+# Ce qui peut arriver à Dar Ftimi
+
+Relu à chaque nouvelle porte, et au moins deux fois par an.
+
+| Porte | Et si… | Grave ? | À la portée de tous ? | État |
+| --- | --- | --- | --- | --- |
+| `/reservations/:numero` | on changeait le numéro | oui | oui | réparé, avec un test |
+| `/admin/export` | on n'était pas Nadia | oui | oui | réparé, avec un test |
+| `/etat` | un inconnu la lisait | non | oui | réparé, avec un test |
+| `/retrouver` | le nom contenait une commande | oui | ? | à vérifier |
+| Message pour Nadia | il contenait du code | oui | ? | à vérifier |
+| Bibliothèques et image | elles avaient une faille connue | ? | ? | à vérifier |
+| Mot de passe de Nadia | on le devinait | oui | ? | à vérifier |
