@@ -60,6 +60,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
+      attestations: write
     outputs:
       empreinte: ${{ steps.ranger.outputs.digest }}
     steps:
@@ -101,6 +103,24 @@ jobs:
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
+      - name: Faire l'inventaire
+        if: github.event_name == 'push'
+        run: docker compose -f outils/compose.yaml run --rm -T inventaire > inventaire.json
+      - name: Signer l'origine
+        if: github.event_name == 'push'
+        uses: actions/attest@v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.ranger.outputs.digest }}
+          push-to-registry: true
+      - name: Signer l'inventaire
+        if: github.event_name == 'push'
+        uses: actions/attest@v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.ranger.outputs.digest }}
+          sbom-path: inventaire.json
+          push-to-registry: true
       - name: Résumer
         if: github.event_name == 'push'
         env:
